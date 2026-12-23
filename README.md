@@ -17,6 +17,29 @@ your keyboard over SSH.
 
 ---
 
+## ⚡ Fastest start
+
+On the Pi (over SSH or a terminal), paste these three lines:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Evanpaul10/firestick-rescue/main/firetv_remote.py
+curl -fsSLO https://raw.githubusercontent.com/Evanpaul10/firestick-rescue/main/run.sh
+chmod +x run.sh && ./run.sh
+```
+
+That downloads the tool, installs what it needs, and starts it — no cloning, and
+it asks for your password itself. Then unplug the Fire TV Stick for 10 seconds,
+plug it back in, and wait for **`*** PAIRED ***`**.
+
+**If first-time setup gets stuck on a "we'll be playing music" / TV-volume
+screen,** press `q` and run:
+
+```bash
+./run.sh --basic --new
+```
+
+---
+
 ## Why this exists
 
 Lose a Fire TV remote and you hit a wall:
@@ -50,9 +73,12 @@ It needs internet **once**, for that download.
 ## Quick start
 
 ```bash
-sudo apt install -y python3-pip python3-cryptography
-sudo python3 firetv_remote.py
+./run.sh
 ```
+
+`run.sh` installs what it needs and starts the tool for you. (Prefer to do it by
+hand? `sudo apt install -y python3-pip python3-cryptography` then
+`sudo python3 firetv_remote.py`.)
 
 Then:
 

@@ -321,6 +321,18 @@ class Remote:
             say("   None heard. That's normal: the stick mostly listens and stays quiet.")
 
     async def run(self, listen=8):
+        print(
+            "\n=====================================================\n"
+            "  FireStick Rescue  --  Raspberry Pi as a Fire TV remote\n"
+            "-----------------------------------------------------\n"
+            "  Keys:  arrows move | Enter = OK | Backspace = back\n"
+            "         h Home | m Menu | p Play/Pause | +/- volume\n"
+            "         n = next identity | q = quit\n"
+            "  Stuck on a 'playing music' TV-volume screen during\n"
+            "  first-time setup?  Press q, then run again with:\n"
+            "         sudo python3 firetv_remote.py --basic --new\n"
+            "=====================================================\n",
+            flush=True)
         await self.dev.power_on()
         say("Bluetooth chip ready, address %s" % self.dev.public_address)
         if listen and self.only is None:
