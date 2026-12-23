@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+*.btsnoop
+/opt/
+keys.json
+state.json
